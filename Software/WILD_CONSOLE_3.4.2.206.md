@@ -1,6 +1,6 @@
 # WILD3.4.2.206 — MISO2-A compatibility and recording repair
 
-[Download installer](WILD_console_Setup_3.4.2.206.exe).
+[Download installer](Legacy/WILD_console_Setup_3.4.2.206.exe).
 [Source release](https://github.com/zifangzhao/CE32_console/commit/7ca0ea72be63339c8f63eaa72b57b967a27d5231).
 This publication reuses the exact checked installer; it adds no rebuilding,
 repackaging, waveform-data publication or further hardware/testing cycle.

@@ -1,4 +1,12 @@
-# CE64 firmware releases
+# Firmware releases
+
+## CE128
+
+[Master FW302 / BL5, 2026-12-15](CE128_FW302_BL5_20261215/) adds dual-chip impedance
+testing with [WILD Console 3.4.2.207](../Software/WILD_CONSOLE_3.4.2.207.md).
+Use these files only on CE128 Master hardware.
+
+## CE64 firmware releases
 
 Latest camera hotfix: **FM69 / Bootloader V6, 2026-10-06**.
 [Download the six HW1/HW2 Auto/Master/Slave fused HEX images](V6_FM69_CAMERA_HOTFIX_20261006/).

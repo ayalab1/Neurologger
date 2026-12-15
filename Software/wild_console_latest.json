@@ -1,6 +1,6 @@
 {
-  "version": "3.4.2.206",
-  "url": "https://github.com/ayalab1/Neurologger/raw/main/Software/WILD_console_Setup_3.4.2.206.exe",
-  "sha256": "59F79818F70222DC5FA50047657489D39FCB462E8BAA41ADEE987E513984F6AB",
-  "notes": "CE128 per-record legacy MISO2-A15-bit alignment compatibility. Conservative signature detection preserves native16-bit data and records decisions in JSON. Validated on provided recording windows and96 export cases; all22 installer payloads verified. Missing physical LSBs and residual artifacts are not recovered. No private Neuropixels or firmware updates; no firmware bundled. Offline exported-data validation, not new raw-SD/device or installed-pair qualification. See Software/WILD_CONSOLE_3.4.2.206.md."
+  "version": "3.4.2.207",
+  "url": "https://github.com/ayalab1/Neurologger/raw/main/Software/WILD_console_Setup_3.4.2.207.exe",
+  "sha256": "F97778BB8056FC698B1D231DC3E56813BF03B0C85FF8122D4AA2958D2C8FCCAA",
+  "notes": "CE128 Master FW302: complete both-chip impedance reports, four-bank electrode map, signed phase, crosstalk CSV and tagged SD export. Firmware is a separate download. Open-input bench validation only, not absolute calibration. See Software/WILD_CONSOLE_3.4.2.207.md."
 }
