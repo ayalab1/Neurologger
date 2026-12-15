@@ -31,6 +31,14 @@ def _packed(target_ms: np.ndarray, delay_ms: int = 7) -> np.ndarray:
 
 
 class CanonicalPcTimeCameraTest(unittest.TestCase):
+    def test_search_uses_first_exact_match_and_earlier_neighbor_on_ties(self) -> None:
+        # Duplicated PC milliseconds are normal when sampling faster than 1 kHz.
+        pc = np.array([86_399_998, 86_399_998, 0, 0, 0, 2, 4, 4], dtype=np.uint32)
+        queries = [86_399_998, 86_399_999, 0, 1, 1.75, 4, 5, np.nan]
+        result = map_camera_timestamps_to_canonical(pc, queries)
+        np.testing.assert_array_equal(result.canonical_sample_indices, [0, 1, 2, 4, 5, 6, -1, -1])
+        np.testing.assert_allclose(result.residual_ms, [0, -1, 0, -1, .25, 0, np.nan, np.nan])
+
     def test_maps_raw_master_updates_after_confirmed_master_gaps_without_mutation(self) -> None:
         raw = np.array([0, 99, 100, 194, 195, 200], dtype=np.int64)
         original = raw.copy()

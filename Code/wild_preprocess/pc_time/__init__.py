@@ -39,6 +39,7 @@ from .canonical import (
     validate_canonical_pc_time_interval,
     write_canonical_interval_pc_time,
 )
+from .camera_sync import map_camera_frames_to_canonical
 from .analog_mapping import (
     AnalogPcTimeMappingDiagnostics,
     CanonicalAnalogPcTimeFit,
@@ -67,6 +68,7 @@ __all__ = [
     "fit_gap_aware_pc_time_model",
     "fit_pc_time_through_analog_mapping",
     "infer_recording_start_from_name",
+    "map_camera_frames_to_canonical",
     "map_camera_timestamps_to_canonical",
     "map_raw_master_indices_to_canonical",
     "read_ce_params_hint",
