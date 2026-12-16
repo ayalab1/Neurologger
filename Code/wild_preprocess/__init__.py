@@ -13,7 +13,7 @@ from .models import (
     SyncPairResult,
     UnresolvedBoundary,
 )
-from .pc_time import map_camera_timestamps_to_canonical
+from .pc_time import map_camera_frames_to_canonical, map_camera_timestamps_to_canonical
 
 __all__ = [
     "RawAuditOptions",
@@ -29,5 +29,6 @@ __all__ = [
     "UnresolvedBoundary",
     "audit_session",
     "scan_exact_duplications",
+    "map_camera_frames_to_canonical",
     "map_camera_timestamps_to_canonical",
 ]

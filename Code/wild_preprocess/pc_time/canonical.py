@@ -348,26 +348,21 @@ def _nearest_indexed_pc_values(
     wrap_indices: np.ndarray,
     queries: np.ndarray,
 ) -> tuple[np.ndarray, np.ndarray]:
-    indices = np.empty(queries.size, dtype=np.int64)
-    residuals = np.empty(queries.size, dtype=np.float64)
-    for query_index, query in enumerate(queries):
-        lower = 0
-        upper = values.size
-        while lower < upper:
-            middle = (lower + upper) // 2
-            middle_value = float(_pc_values_at(values, np.asarray([middle]), wrap_indices)[0])
-            if middle_value < query:
-                lower = middle + 1
-            else:
-                upper = middle
-        right = min(values.size - 1, lower)
-        left = max(0, right - 1)
-        candidates = np.asarray([left, right], dtype=np.int64)
-        candidate_values = _pc_values_at(values, candidates, wrap_indices)
-        selected = int(np.argmin(np.abs(candidate_values - query)))
-        indices[query_index] = candidates[selected]
-        residuals[query_index] = candidate_values[selected] - query
-    return indices, residuals
+    # Search all lower bounds together without unwrapping the entire PC file.
+    # Preserve the first exact match and prefer the earlier neighbor on ties.
+    lower = np.zeros(queries.size, dtype=np.int64)
+    upper = np.full_like(lower, values.size)
+    while np.any(lower < upper):
+        middle = np.minimum((lower + upper) // 2, values.size - 1)
+        below = _pc_values_at(values, middle, wrap_indices) < queries
+        lower = np.where(below, middle + 1, lower)
+        upper = np.where(below, upper, middle)
+    right = np.minimum(lower, values.size - 1)
+    left = np.maximum(right - 1, 0)
+    left_delta = _pc_values_at(values, left, wrap_indices) - queries
+    right_delta = _pc_values_at(values, right, wrap_indices) - queries
+    earlier = np.abs(left_delta) <= np.abs(right_delta)
+    return np.where(earlier, left, right), np.where(earlier, left_delta, right_delta)
 
 
 def _map_loaded_camera_timestamps(

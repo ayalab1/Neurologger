@@ -107,6 +107,7 @@ nav:
   - Analysis:
       - analysis/index.md
       - Data processing: analysis/data-processing.md
+      - Camera synchronization: analysis/camera-sync.md
       - MATLAB: analysis/matlab.md
       - Spike Sorting: analysis/spike-sorting.md
   - Examples: examples/index.md
